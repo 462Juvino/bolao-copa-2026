@@ -420,9 +420,6 @@
 
             <details style="margin-bottom: 25px; background: rgba(255,255,255,0.95); border: 1px solid #ddd; border-radius: 8px; padding: 10px;">
                 <summary style="font-weight: bold; font-size: 17px; color: var(--verde-copa); cursor: pointer; padding: 5px;">🎯 Como funciona o nosso Sistema de Bolão?</summary>
-
-            <details style="margin-bottom: 25px; background: rgba(255,255,255,0.95); border: 1px solid #ddd; border-radius: 8px; padding: 10px;">
-                <summary style="font-weight: bold; font-size: 17px; color: var(--verde-copa); cursor: pointer; padding: 5px;">🎯 Como funciona o nosso Sistema de Bolão?</summary>
                 <div style="padding: 10px 5px 0 5px; color: #444; line-height: 1.6; font-size: 14.5px; border-top: 1px dashed #ccc; margin-top: 10px;">
                     Nosso aplicativo calcula pontuações de forma 100% automatizada baseada na precisão dos resultados oficiais (Tempo Normal + Prorrogação). Cravar o <strong>Placar Exato</strong> rende a pontuação máxima de 20 pontos. Acertar apenas o vencedor e a diferença de gols garante 16 pontos. O sistema conta com uma trava anti-fraude: os palpites são bloqueados permanentemente 1 hora antes do apito inicial, garantindo uma competição justa para todos os amigos da sua liga.
                 </div>
@@ -437,8 +434,6 @@
                 <a href="termos-de-uso.html" style="color: #666; font-size: 12px; text-decoration: none; margin: 0 10px;">Termos de Uso</a> |
                 <a href="contato.html" style="color: #666; font-size: 12px; text-decoration: none; margin: 0 10px;">Contato</a>
             </div>
-
-
         </div>
 
     </div>
@@ -483,6 +478,7 @@
                     <label for="filtro-meus-palpites" style="font-weight: bold; color: var(--verde-copa);">Filtrar:</label>
                     <select id="filtro-meus-palpites" onchange="atualizarInterfaceHibrida()" style="padding: 8px; border-radius: 4px; border: 1px solid #ccc; flex: 1; font-size: 14px;">
                         <option value="todos">Todos os Jogos</option>
+                        <option value="hoje">📅 Jogos de Hoje (+ 00h de Amanhã)</option>
                         <option value="1ª Rodada">1ª Rodada</option>
                         <option value="2ª Rodada">2ª Rodada</option>
                         <option value="3ª Rodada">3ª Rodada</option>
@@ -817,10 +813,15 @@
             { id: 90, date: "2026-07-04T18:00:00-03:00", tv: "Oitavas", home: { name: "Vencedor Jogo 75", logo: "https://flagcdn.com/w40/un.png"}, away: { name: "Vencedor Jogo 78", logo: "https://flagcdn.com/w40/un.png"} }, // Oitavas 1
             { id: 91, date: "2026-07-05T17:00:00-03:00", tv: "Oitavas", home: { name: "Vencedor Jogo 74", logo: "https://flagcdn.com/w40/un.png"}, away: { name: "Vencedor Jogo 77", logo: "https://flagcdn.com/w40/un.png"} }, // Oitavas 5
             { id: 92, date: "2026-07-05T21:00:00-03:00", tv: "Oitavas", home: { name: "Vencedor Jogo 79", logo: "https://flagcdn.com/w40/un.png"}, away: { name: "Vencedor Jogo 80", logo: "https://flagcdn.com/w40/un.png"} }, // Oitavas 6
-            { id: 93, date: "2026-07-06T16:00:00-03:00", tv: "Oitavas", home: { name: "Vencedor Jogo 85", logo: "https://flagcdn.com/w40/un.png"}, away: { name: "Vencedor Jogo 84", logo: "https://flagcdn.com/w40/un.png"} }, // Oitavas 3
+
+            // CORRIGIDO: Oitavas 3 agora pega o Jogo 84 (Portugal/Croácia) x Jogo 83 (Espanha/Áustria)
+            { id: 93, date: "2026-07-06T16:00:00-03:00", tv: "Oitavas", home: { name: "Vencedor Jogo 84", logo: "https://flagcdn.com/w40/un.png"}, away: { name: "Vencedor Jogo 83", logo: "https://flagcdn.com/w40/un.png"} }, // Oitavas 3
+
             { id: 94, date: "2026-07-06T21:00:00-03:00", tv: "Oitavas", home: { name: "Vencedor Jogo 82", logo: "https://flagcdn.com/w40/un.png"}, away: { name: "Vencedor Jogo 81", logo: "https://flagcdn.com/w40/un.png"} }, // Oitavas 4
             { id: 95, date: "2026-07-07T13:00:00-03:00", tv: "Oitavas", home: { name: "Vencedor Jogo 87", logo: "https://flagcdn.com/w40/un.png"}, away: { name: "Vencedor Jogo 86", logo: "https://flagcdn.com/w40/un.png"} }, // Oitavas 7
-            { id: 96, date: "2026-07-07T17:00:00-03:00", tv: "Oitavas", home: { name: "Vencedor Jogo 83", logo: "https://flagcdn.com/w40/un.png"}, away: { name: "Vencedor Jogo 88", logo: "https://flagcdn.com/w40/un.png"} }, // Oitavas 8
+
+            // CORRIGIDO: Oitavas 8 agora pega o Jogo 85 (Suíça/Argélia) x Jogo 88 (Colômbia/Gana)
+            { id: 96, date: "2026-07-07T17:00:00-03:00", tv: "Oitavas", home: { name: "Vencedor Jogo 85", logo: "https://flagcdn.com/w40/un.png"}, away: { name: "Vencedor Jogo 88", logo: "https://flagcdn.com/w40/un.png"} }, // Oitavas 8
 
             // --- QUARTAS DE FINAL ---
             { id: 97, date: "2026-07-09T17:00:00-03:00", tv: "Quartas", home: { name: "Vencedor Jogo 90", logo: "https://flagcdn.com/w40/un.png"}, away: { name: "Vencedor Jogo 89", logo: "https://flagcdn.com/w40/un.png"} }, // Quartas 1
@@ -1354,8 +1355,26 @@
                 let mostrar = true;
 
                 // Checa se o jogo deve aparecer ou ser ocultado
-                if (filtroSelecionado === "mata-mata" && !["16-Avos", "Oitavas", "Quartas", "Semifinal", "3º Lugar", "Final"].includes(faseDoJogo)) mostrar = false;
-                else if (filtroSelecionado !== "todos" && filtroSelecionado !== "mata-mata" && faseDoJogo !== filtroSelecionado) mostrar = false;
+                if (filtroSelecionado === "hoje") {
+                    const hojeObj = new Date();
+                    const hojeStr = hojeObj.toLocaleDateString('pt-BR');
+
+                    const amanhaObj = new Date();
+                    amanhaObj.setDate(hojeObj.getDate() + 1);
+                    const amanhaStr = amanhaObj.toLocaleDateString('pt-BR');
+
+                    const dataJogoObj = new Date(jogo.date);
+                    const dataJogoStr = dataJogoObj.toLocaleDateString('pt-BR');
+                    const horaJogoStr = dataJogoObj.toLocaleTimeString('pt-BR', {hour: '2-digit', minute:'2-digit'});
+
+                    // Verifica se é hoje, OU se é amanhã exatamente à meia-noite
+                    const ehHoje = (dataJogoStr === hojeStr);
+                    const ehAmanhaMeiaNoite = (dataJogoStr === amanhaStr && horaJogoStr === "00:00");
+
+                    if (!ehHoje && !ehAmanhaMeiaNoite) mostrar = false;
+                }
+                else if (filtroSelecionado === "mata-mata" && !["16-Avos", "Oitavas", "Quartas", "Semifinal", "3º Lugar", "Final"].includes(faseDoJogo)) mostrar = false;
+                else if (filtroSelecionado !== "todos" && filtroSelecionado !== "hoje" && filtroSelecionado !== "mata-mata" && faseDoJogo !== filtroSelecionado) mostrar = false;
 
                 if (!mostrar) return; // Se o filtro bloqueou, pula pro próximo jogo
 

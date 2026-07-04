@@ -1142,8 +1142,14 @@
                             return (nH === tradH && nA === tradA) || (nH === tradA && nA === tradH);
                         });
 
-                        if (jogoNosso) {
-                            const isHomeNosso = superLimpeza(jogoNosso.home.name) === superLimpeza(nossoHome);
+                       if (jogoNosso) {
+                            // TRADUZ O NOME DE NOVO PARA DISTRIBUIR OS GOLS E ARTILHEIROS CORRETAMENTE
+                            let nomeHomeReal = jogoNosso.home.name;
+                            if (confrontosDinamicosAPI && confrontosDinamicosAPI[jogoNosso.id]) {
+                                nomeHomeReal = confrontosDinamicosAPI[jogoNosso.id].home;
+                            }
+
+                            const isHomeNosso = superLimpeza(nomeHomeReal) === superLimpeza(nossoHome);
                             const m = parseInt(isHomeNosso ? timeHome.score : timeAway.score) || 0;
                             const v = parseInt(isHomeNosso ? timeAway.score : timeHome.score) || 0;
 

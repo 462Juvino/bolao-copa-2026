@@ -1124,8 +1124,20 @@
                         const nossoHome = dicionarioTimes[nomeHomeESPNLimpo] || timeHome.team.name;
                         const nossoAway = dicionarioTimes[nomeAwayESPNLimpo] || timeAway.team.name;
 
+                        // TRADUTOR DO MATA-MATA: Pega os nomes reais que estão jogando nas fases avançadas
+                        const confrontosDinamicosAPI = obterConfrontosDinamicos(resultadosGlobais, confrontosGlobais);
+
                         const jogoNosso = baseDeJogosOficial.find(j => {
-                            const nH = superLimpeza(j.home.name); const nA = superLimpeza(j.away.name);
+                            let nomeHomeBase = j.home.name;
+                            let nomeAwayBase = j.away.name;
+
+                            // Se for jogo de mata-mata, substitui "Vencedor Jogo X" pelo nome real do país
+                            if (confrontosDinamicosAPI && confrontosDinamicosAPI[j.id]) {
+                                nomeHomeBase = confrontosDinamicosAPI[j.id].home;
+                                nomeAwayBase = confrontosDinamicosAPI[j.id].away;
+                            }
+
+                            const nH = superLimpeza(nomeHomeBase); const nA = superLimpeza(nomeAwayBase);
                             const tradH = superLimpeza(nossoHome); const tradA = superLimpeza(nossoAway);
                             return (nH === tradH && nA === tradA) || (nH === tradA && nA === tradH);
                         });

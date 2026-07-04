@@ -1124,34 +1124,33 @@
                         const nossoHome = dicionarioTimes[nomeHomeESPNLimpo] || timeHome.team.name;
                         const nossoAway = dicionarioTimes[nomeAwayESPNLimpo] || timeAway.team.name;
 
-                        // TRADUTOR DO MATA-MATA: Pega os nomes reais que estão jogando nas fases avançadas
+                                                // CÉREBRO UNIFICADO: Lê nomes do Automático E do ADM
                         const confrontosDinamicosAPI = obterConfrontosDinamicos(resultadosGlobais, confrontosGlobais);
+                        
+                        const obterNomeReal = (idJogo, tipo) => {
+                            if (confrontosGlobais && confrontosGlobais[idJogo]) return confrontosGlobais[idJogo][tipo];
+                            if (confrontosDinamicosAPI && confrontosDinamicosAPI[idJogo]) return confrontosDinamicosAPI[idJogo][tipo];
+                            const jogoPuro = baseDeJogosOficial.find(j => j.id === idJogo);
+                            return tipo === 'home' ? jogoPuro.home.name : jogoPuro.away.name;
+                        };
 
+                        // Acha o jogo correto usando os nomes reais e traduzidos
                         const jogoNosso = baseDeJogosOficial.find(j => {
-                            let nomeHomeBase = j.home.name;
-                            let nomeAwayBase = j.away.name;
-
-                            // Se for jogo de mata-mata, substitui "Vencedor Jogo X" pelo nome real do país
-                            if (confrontosDinamicosAPI && confrontosDinamicosAPI[j.id]) {
-                                nomeHomeBase = confrontosDinamicosAPI[j.id].home;
-                                nomeAwayBase = confrontosDinamicosAPI[j.id].away;
-                            }
-
-                            const nH = superLimpeza(nomeHomeBase); const nA = superLimpeza(nomeAwayBase);
-                            const tradH = superLimpeza(nossoHome); const tradA = superLimpeza(nossoAway);
+                            const nH = superLimpeza(obterNomeReal(j.id, 'home')); 
+                            const nA = superLimpeza(obterNomeReal(j.id, 'away'));
+                            const tradH = superLimpeza(nossoHome); 
+                            const tradA = superLimpeza(nossoAway);
                             return (nH === tradH && nA === tradA) || (nH === tradA && nA === tradH);
                         });
 
-                       if (jogoNosso) {
-                            // TRADUZ O NOME DE NOVO PARA DISTRIBUIR OS GOLS E ARTILHEIROS CORRETAMENTE
-                            let nomeHomeReal = jogoNosso.home.name;
-                            if (confrontosDinamicosAPI && confrontosDinamicosAPI[jogoNosso.id]) {
-                                nomeHomeReal = confrontosDinamicosAPI[jogoNosso.id].home;
-                            }
-
+                        if (jogoNosso) {
+                            const nomeHomeReal = obterNomeReal(jogoNosso.id, 'home');
                             const isHomeNosso = superLimpeza(nomeHomeReal) === superLimpeza(nossoHome);
+                            
+                            // Distribui os gols e cartões para o lado correto com precisão de 100%
                             const m = parseInt(isHomeNosso ? timeHome.score : timeAway.score) || 0;
                             const v = parseInt(isHomeNosso ? timeAway.score : timeHome.score) || 0;
+
 
                             // Varre os eventos (Gols, Amarelos e Vermelhos)
                             let eventosM = []; let eventosV = [];
